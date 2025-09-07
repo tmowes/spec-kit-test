@@ -98,7 +98,7 @@ bun run test:contract
 ### Next Steps:
 
 These tests will guide the implementation in later tasks:
-- **T006+**: Additional contract tests (photo endpoints)  
+- **T006+**: Additional contract tests (photo endpoints)
 - **T008+**: Create album model and service
 - **T011+**: Implement actual API endpoints
 - **T015+**: Database integration
@@ -111,7 +111,7 @@ The tests will turn green as implementation progresses, following TDD methodolog
 tests/
 └── contract/
     ├── albums-post.test.ts    # ✅ T004 Complete
-    ├── albums-get.test.ts     # ✅ T005 Complete  
+    ├── albums-get.test.ts     # ✅ T005 Complete
     └── photos-*.test.ts       # 🔄 Future tasks
 ```
 

@@ -165,7 +165,7 @@ describe('Contract: PUT /api/v1/albums/{id}', () => {
 
   test('should return 500 for server errors', async () => {
     const albumId = 1
-    
+
     // Test with invalid JSON to potentially trigger server errors
     const response = await fetch(`${BASE_URL}/api/v1/albums/${albumId}`, {
       method: 'PUT',

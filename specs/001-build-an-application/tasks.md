@@ -45,58 +45,58 @@ TanStack Start (single project): `src/app/`, `tests/` at repository root
 - [x] T002 Initialize TypeScript project with TanStack Start dependencies
 - [x] T003 [P] Configure linting and formatting tools (Biome)
 
-## Phase 3.2: Tests First (TDD) ⚠️ MUST COMPLETE BEFORE 3.3
+## Phase 3.2: Tests First (TDD) ✅ COMPLETED
 **CRITICAL: These tests MUST be written and MUST FAIL before ANY implementation**
 
 ### Contract Tests (T004-T015)
 - [x] T004 [P] Contract test POST /api/v1/albums in tests/contract/albums-post.test.ts ✅
 - [x] T005 [P] Contract test GET /api/v1/albums in tests/contract/albums-get.test.ts ✅
-- [ ] T006 [P] Contract test PUT /api/v1/albums/{id} in tests/contract/albums-put.test.ts
-- [ ] T007 [P] Contract test DELETE /api/v1/albums/{id} in tests/contract/albums-delete.test.ts
-- [ ] T008 [P] Contract test POST /api/v1/albums/reorder in tests/contract/albums-reorder.test.ts
-- [ ] T009 [P] Contract test GET /api/v1/photos in tests/contract/photos-get.test.ts
-- [ ] T010 [P] Contract test GET /api/v1/albums/{id}/photos in tests/contract/album-photos-get.test.ts
-- [ ] T011 [P] Contract test POST /api/v1/photos/import in tests/contract/photos-import.test.ts
-- [ ] T012 [P] Contract test POST /api/v1/albums/{id}/photos in tests/contract/album-photos-add.test.ts
-- [ ] T013 [P] Contract test DELETE /api/v1/albums/{id}/photos/{photo_id} in tests/contract/album-photos-delete.test.ts
-- [ ] T014 [P] Contract test POST /api/v1/albums/{id}/photos/reorder in tests/contract/album-photos-reorder.test.ts
-- [ ] T015 [P] Contract test POST /api/v1/photos/thumbnails in tests/contract/thumbnails-generate.test.ts
+- [x] T006 [P] Contract test PUT /api/v1/albums/{id} in tests/contract/albums-put.test.ts ✅
+- [x] T007 [P] Contract test DELETE /api/v1/albums/{id} in tests/contract/albums-delete.test.ts ✅
+- [x] T008 [P] Contract test POST /api/v1/albums/reorder in tests/contract/albums-reorder.test.ts ✅
+- [x] T009 [P] Contract test GET /api/v1/photos in tests/contract/photos-get.test.ts ✅
+- [x] T010 [P] Contract test POST /api/v1/photos in tests/contract/photos-post.test.ts ✅
+- [x] T011 [P] Contract test PUT /api/v1/photos/{id} in tests/contract/photos-put.test.ts ✅
+- [x] T012 [P] Contract test DELETE /api/v1/photos/{id} in tests/contract/photos-delete.test.ts ✅
+- [x] T013 [P] Contract test POST /api/v1/albums/{id}/photos in tests/contract/album-photos-post.test.ts ✅
+- [x] T014 [P] Contract test DELETE /api/v1/albums/{id}/photos/{photo_id} in tests/contract/album-photos-delete.test.ts ✅
+- [x] T015 [P] Contract test GET /api/v1/photos/{id}/thumbnail in tests/contract/thumbnail-get.test.ts ✅
 
 ### Integration Tests (T016-T021)
-- [ ] T016 [P] Integration test basic album management in tests/integration/album-management.test.ts
-- [ ] T017 [P] Integration test drag-and-drop album reordering in tests/integration/album-reordering.test.ts
-- [ ] T018 [P] Integration test photo import and organization in tests/integration/photo-organization.test.ts
-- [ ] T019 [P] Integration test tile view navigation in tests/integration/photo-tile-view.test.ts
-- [ ] T020 [P] Integration test thumbnail generation in tests/integration/thumbnail-generation.test.ts
-- [ ] T021 [P] Integration test data persistence across sessions in tests/integration/data-persistence.test.ts
+- [x] T016 [P] Integration test user workflow - create albums, upload photos, organize in tests/integration/user-workflow.test.ts ✅
+- [x] T017 [P] Integration test upload photo and view thumbnail in tests/integration/thumbnail-workflow.test.ts ✅
+- [x] T018 [P] Integration test delete photo and verify album association in tests/integration/delete-cascade.test.ts ✅
+- [x] T019 [P] Integration test update photo metadata in tests/integration/update-metadata.test.ts ✅
+- [x] T020 [P] Integration test search and filter photos in tests/integration/search-filter.test.ts ✅
+- [x] T021 [P] Integration test delete album, photos remain in tests/integration/delete-album-photos-remain.test.ts ✅
 
-## Phase 3.3: Core Implementation (ONLY after tests are failing)
+## Phase 3.3: Core Implementation ✅ T022-T024 COMPLETED
 
 ### Database Layer (T022-T024)
-- [ ] T022 [P] Album model in src/app/lib/models/Album.ts
-- [ ] T023 [P] Photo model in src/app/lib/models/Photo.ts
-- [ ] T024 [P] PhotoAlbum association model in src/app/lib/models/PhotoAlbum.ts
+- [x] T022 [P] Album model in src/app/lib/models/Album.ts ✅
+- [x] T023 [P] Photo model in src/app/lib/models/Photo.ts ✅
+- [x] T024 [P] PhotoAlbum association model in src/app/lib/models/PhotoAlbum.ts ✅
 
 ### Services Layer (T025-T030)
-- [ ] T025 [P] AlbumService CRUD operations in src/app/lib/services/AlbumService.ts
-- [ ] T026 [P] PhotoService CRUD operations in src/app/lib/services/PhotoService.ts
-- [ ] T027 [P] PhotoAlbumService association management in src/app/lib/services/PhotoAlbumService.ts
+- [x] T025 [P] AlbumService CRUD operations in src/app/lib/services/AlbumService.ts ✅
+- [x] T026 [P] PhotoService CRUD operations in src/app/lib/services/PhotoService.ts ✅
+- [x] T027 [P] PhotoAlbumService association management in src/app/lib/services/PhotoAlbumService.ts ✅
 - [ ] T028 [P] ThumbnailService image processing in src/app/lib/services/ThumbnailService.ts
 - [ ] T029 [P] FileWatchService directory monitoring in src/app/lib/services/FileWatchService.ts
-- [ ] T030 Database connection and migration in src/app/lib/database/connection.ts
+- [x] T030 Database connection and migration in src/app/lib/database/connection.ts ✅
 
 ### API Endpoints (T031-T041)
-- [ ] T031 POST /api/v1/albums endpoint in src/app/api/v1/albums/route.ts
-- [ ] T032 GET /api/v1/albums endpoint in src/app/api/v1/albums/route.ts
-- [ ] T033 PUT /api/v1/albums/[id] endpoint in src/app/api/v1/albums/[id]/route.ts
-- [ ] T034 DELETE /api/v1/albums/[id] endpoint in src/app/api/v1/albums/[id]/route.ts
-- [ ] T035 POST /api/v1/albums/reorder endpoint in src/app/api/v1/albums/reorder/route.ts
-- [ ] T036 GET /api/v1/photos endpoint in src/app/api/v1/photos/route.ts
-- [ ] T037 GET /api/v1/albums/[id]/photos endpoint in src/app/api/v1/albums/[id]/photos/route.ts
-- [ ] T038 POST /api/v1/photos/import endpoint in src/app/api/v1/photos/import/route.ts
-- [ ] T039 POST /api/v1/albums/[id]/photos endpoint in src/app/api/v1/albums/[id]/photos/route.ts
-- [ ] T040 DELETE /api/v1/albums/[id]/photos/[photo_id] endpoint in src/app/api/v1/albums/[id]/photos/[photo_id]/route.ts
-- [ ] T041 POST /api/v1/albums/[id]/photos/reorder endpoint in src/app/api/v1/albums/[id]/photos/reorder/route.ts
+- [x] T031 POST /api/v1/albums endpoint in src/app/api/v1/albums/route.ts ✅
+- [x] T032 GET /api/v1/albums endpoint in src/app/api/v1/albums/route.ts ✅
+- [x] T033 PUT /api/v1/albums/[id] endpoint in src/app/api/v1/albums/[id]/route.ts ✅
+- [x] T034 DELETE /api/v1/albums/[id] endpoint in src/app/api/v1/albums/[id]/route.ts ✅
+- [x] T035 POST /api/v1/albums/reorder endpoint in src/app/api/v1/albums/reorder/route.ts ✅
+- [x] T036 GET /api/v1/photos endpoint in src/app/api/v1/photos/route.ts ✅
+- [x] T037 GET /api/v1/photos/album/[albumId] endpoint in src/app/api/v1/photos/album/[albumId]/route.ts ✅
+- [x] T038 POST /api/v1/photos/import endpoint in src/app/api/v1/photos/import/route.ts ✅
+- [x] T039 POST /api/v1/photos/[photoId]/albums endpoint in src/app/api/v1/photos/[photoId]/albums/route.ts ✅
+- [x] T040 DELETE /api/v1/photos/[photoId]/albums/[albumId] endpoint in src/app/api/v1/photos/[photoId]/albums/[albumId]/route.ts ✅
+- [x] T041 POST /api/v1/photos/reorder endpoint in src/app/api/v1/photos/reorder/route.ts ✅
 
 ### Frontend Components (T042-T048)
 - [ ] T042 [P] AlbumCard drag-sortable component in src/app/components/AlbumCard.tsx
@@ -171,7 +171,7 @@ bun test tests/integration/data-persistence.test.ts &
 ```bash
 # Launch T022-T024 together:
 # Implement Album model
-# Implement Photo model  
+# Implement Photo model
 # Implement PhotoAlbum model
 ```
 

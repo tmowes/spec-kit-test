@@ -21,10 +21,10 @@ Ran 14 tests across 2 files.
 - **POST /api/v1/albums**: 7 tests failing ✅ (T004)
 - **GET /api/v1/albums**: 7 tests failing ✅ (T005)
 
-### Failure Reason: 
+### Failure Reason:
 All tests fail with "Connection refused" because:
 - ✅ No server implementation exists yet
-- ✅ No API endpoints created yet  
+- ✅ No API endpoints created yet
 - ✅ This is the expected TDD Red phase
 
 ## Next Steps (Future Tasks):

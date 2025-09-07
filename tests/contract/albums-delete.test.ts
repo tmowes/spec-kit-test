@@ -40,7 +40,7 @@ describe('Contract: DELETE /api/v1/albums/{id}', () => {
     })
 
     expect(response.status).toBe(204)
-    
+
     // Verify album is gone by trying to fetch it
     const verifyResponse = await fetch(`${BASE_URL}/api/v1/albums/${albumId}`, {
       method: 'GET',
@@ -120,7 +120,7 @@ describe('Contract: DELETE /api/v1/albums/{id}', () => {
     )
 
     const responses = await Promise.all(promises)
-    
+
     // At least one should succeed (204) or return not found (404)
     const statusCodes = responses.map(r => r.status)
     expect(statusCodes.some(status => [204, 404].includes(status))).toBe(true)
