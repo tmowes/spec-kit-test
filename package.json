@@ -9,6 +9,7 @@
     "start": "vinxi start",
     "test": "bun test",
     "test:watch": "bun test --watch",
+    "test:contract": "bun test tests/contract/",
     "test:integration": "bun test tests/integration/",
     "lint": "biome check ./src",
     "lint:fix": "biome check --write ./src",
