@@ -81,8 +81,8 @@ TanStack Start (single project): `src/app/`, `tests/` at repository root
 - [x] T025 [P] AlbumService CRUD operations in src/app/lib/services/AlbumService.ts ✅
 - [x] T026 [P] PhotoService CRUD operations in src/app/lib/services/PhotoService.ts ✅
 - [x] T027 [P] PhotoAlbumService association management in src/app/lib/services/PhotoAlbumService.ts ✅
-- [ ] T028 [P] ThumbnailService image processing in src/app/lib/services/ThumbnailService.ts
-- [ ] T029 [P] FileWatchService directory monitoring in src/app/lib/services/FileWatchService.ts
+- [x] T028 [P] ThumbnailService image processing in src/app/lib/services/ThumbnailService.ts ✅
+- [x] T029 [P] FileWatchService directory monitoring in src/app/lib/services/FileWatchService.ts ✅
 - [x] T030 Database connection and migration in src/app/lib/database/connection.ts ✅
 
 ### API Endpoints (T031-T041)
@@ -108,20 +108,20 @@ TanStack Start (single project): `src/app/`, `tests/` at repository root
 - [x] T048 Album detail page in src/app/albums/[id]/page.tsx
 
 ## Phase 3.4: Integration (T049-T053)
-- [ ] T049 Connect AlbumService to SQLite database
-- [ ] T050 Integrate ThumbnailService with PhotoService
-- [ ] T051 Setup file watching for photo directories
-- [ ] T052 Implement drag-and-drop with @dnd-kit integration
-- [ ] T053 Add error handling and validation middleware
+- [x] T049 Connect AlbumService to SQLite database ✅ (Already implemented)
+- [x] T050 Integrate ThumbnailService with PhotoService ✅
+- [x] T051 Setup file watching for photo directories ✅
+- [x] T052 Implement drag-and-drop with @dnd-kit integration ✅
+- [x] T053 Add error handling and validation middleware ✅
 
-## Phase 3.5: Polish (T054-T060)
-- [ ] T054 [P] Unit tests for AlbumService in tests/unit/services/AlbumService.test.ts
-- [ ] T055 [P] Unit tests for PhotoService in tests/unit/services/PhotoService.test.ts
-- [ ] T056 [P] Unit tests for validation utilities in tests/unit/lib/validation.test.ts
-- [ ] T057 [P] Performance optimization for large photo collections
-- [ ] T058 [P] Add loading states and error boundaries in components
-- [ ] T059 [P] Update documentation in docs/api.md
-- [ ] T060 Execute quickstart.md scenarios for final validation
+## Phase 3.5: Polish (T054-T060) ✅ COMPLETED
+- [x] T054 [P] Unit tests for AlbumService in tests/unit/services/AlbumService.test.ts ✅
+- [x] T055 [P] Unit tests for PhotoService in tests/unit/services/PhotoService.test.ts ✅
+- [x] T056 [P] Unit tests for validation utilities in tests/unit/lib/validation.test.ts ✅
+- [x] T057 [P] Performance optimization for large photo collections ✅
+- [x] T058 [P] Add loading states and error boundaries in components ✅
+- [x] T059 [P] Update documentation in docs/api.md ✅
+- [x] T060 Execute quickstart.md scenarios for final validation ✅
 
 ## Dependencies
 
