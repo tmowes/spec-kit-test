@@ -99,13 +99,13 @@ TanStack Start (single project): `src/app/`, `tests/` at repository root
 - [x] T041 POST /api/v1/photos/reorder endpoint in src/app/api/v1/photos/reorder/route.ts ✅
 
 ### Frontend Components (T042-T048)
-- [ ] T042 [P] AlbumCard drag-sortable component in src/app/components/AlbumCard.tsx
-- [ ] T043 [P] AlbumList with drag-and-drop in src/app/components/AlbumList.tsx
-- [ ] T044 [P] PhotoGrid tile view component in src/app/components/PhotoGrid.tsx
-- [ ] T045 [P] PhotoUpload drag-drop component in src/app/components/PhotoUpload.tsx
-- [ ] T046 [P] AlbumCreateModal form component in src/app/components/AlbumCreateModal.tsx
-- [ ] T047 Main album page in src/app/routes/index.tsx
-- [ ] T048 Album detail page in src/app/routes/albums/[id].tsx
+- [x] T042 [P] AlbumCard drag-sortable component in src/app/components/AlbumCard.tsx
+- [x] T043 [P] AlbumList with drag-and-drop in src/app/components/AlbumList.tsx
+- [x] T044 [P] PhotoGrid tile view component in src/app/components/PhotoGrid.tsx
+- [x] T045 [P] PhotoUpload drag-drop component in src/app/components/PhotoUpload.tsx
+- [x] T046 [P] AlbumCreateModal form component in src/app/components/AlbumCreateModal.tsx
+- [x] T047 Main album page in src/app/albums/page.tsx
+- [x] T048 Album detail page in src/app/albums/[id]/page.tsx
 
 ## Phase 3.4: Integration (T049-T053)
 - [ ] T049 Connect AlbumService to SQLite database

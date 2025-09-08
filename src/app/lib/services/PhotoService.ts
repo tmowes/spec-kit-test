@@ -2,7 +2,7 @@
  * Photo Service
  *
  * CRUD operations for photos with metadata support.
- * Handles file operations and database synchronization.
+ * Handles file operations, thumbnail generation, and database synchronization.
  */
 
 import { existsSync, statSync } from 'node:fs'
@@ -11,6 +11,7 @@ import type Database from 'better-sqlite3'
 import { getDatabase, type PreparedStatement, transaction } from '../database/connection'
 import type { Photo, PhotoCreateData } from '../models/Photo'
 import { validatePhotoCreateData, validatePhotoUpdateData } from '../models/Photo'
+import { getThumbnailService, type ThumbnailService } from './ThumbnailService'
 
 export type CreatePhotoRequest = {
   filePath: string
@@ -51,6 +52,7 @@ export type PhotoSearchOptions = {
  */
 export class PhotoService {
   private readonly database: Database.Database
+  private readonly thumbnailService: ThumbnailService
   private readonly getByIdStmt: PreparedStatement
   private readonly getByPathStmt: PreparedStatement
   private readonly getByAlbumStmt: PreparedStatement
@@ -60,8 +62,9 @@ export class PhotoService {
   private readonly searchStmt: PreparedStatement
   private readonly countStmt: PreparedStatement
 
-  constructor(database?: Database.Database) {
+  constructor(database?: Database.Database, thumbnailService?: ThumbnailService) {
     this.database = database || getDatabase()
+    this.thumbnailService = thumbnailService || getThumbnailService()
 
     this.getByIdStmt = this.database.prepare(`
 			SELECT * FROM photos WHERE id = ?
@@ -112,7 +115,7 @@ export class PhotoService {
   /**
    * Create a new photo record
    */
-  create(request: CreatePhotoRequest): Photo {
+  async create(request: CreatePhotoRequest): Promise<Photo> {
     // Validate input
     const photoData: PhotoCreateData = {
       file_path: request.filePath,
@@ -141,8 +144,8 @@ export class PhotoService {
       throw new Error(`Photo with path "${request.filePath}" already exists`)
     }
 
-    // Create photo
-    return transaction(this.database, () => {
+    // Create photo and generate thumbnail
+    const photo = transaction(this.database, () => {
       const result = this.insertStmt.run({
         0: request.filePath,
         1: request.filename,
@@ -155,16 +158,35 @@ export class PhotoService {
       })
 
       const photoId = result.lastInsertRowid as number
-      const photo = this.getByIdStmt.get({ 0: photoId }) as Photo
-
-      return photo
+      return this.getByIdStmt.get({ 0: photoId }) as Photo
     })
+
+    // Generate thumbnail asynchronously after photo creation
+    try {
+      if (this.thumbnailService.isSupportedFormat(request.filePath)) {
+        const thumbnailResult = await this.thumbnailService.generateThumbnail(request.filePath)
+        
+        // Update photo with thumbnail path
+        const updateThumbnailStmt = this.database.prepare(`
+          UPDATE photos SET thumbnail_path = ? WHERE id = ?
+        `)
+        updateThumbnailStmt.run(thumbnailResult.thumbnailPath, photo.id)
+        
+        // Update the returned photo object
+        photo.thumbnail_path = thumbnailResult.thumbnailPath
+      }
+    } catch (error) {
+      // Log thumbnail generation error but don't fail the photo creation
+      console.warn(`Failed to generate thumbnail for photo ${photo.id}:`, error)
+    }
+
+    return photo
   }
 
   /**
    * Create photo from file path (auto-detect metadata)
    */
-  createFromFile(filePath: string): Photo {
+  async createFromFile(filePath: string): Promise<Photo> {
     if (!existsSync(filePath)) {
       throw new Error(`File not found: ${filePath}`)
     }
@@ -179,7 +201,7 @@ export class PhotoService {
       throw new Error(`Unsupported file type: ${extension}`)
     }
 
-    return this.create({
+    return await this.create({
       filePath,
       filename,
       fileSize: stats.size,
@@ -360,6 +382,30 @@ export class PhotoService {
 		`)
     const result = stmt.run({ 0: thumbnailPath, 1: id })
     return result.changes > 0
+  }
+
+  /**
+   * Generate thumbnails for all photos without thumbnails
+   */
+  async generateMissingThumbnails(): Promise<{ generated: number; failed: number }> {
+    const photosWithoutThumbnails = this.getPhotosWithoutThumbnails()
+    let generated = 0
+    let failed = 0
+
+    for (const photo of photosWithoutThumbnails) {
+      try {
+        if (existsSync(photo.file_path) && this.thumbnailService.isSupportedFormat(photo.file_path)) {
+          const thumbnailResult = await this.thumbnailService.generateThumbnail(photo.file_path)
+          this.updateThumbnailPath(photo.id, thumbnailResult.thumbnailPath)
+          generated++
+        }
+      } catch (error) {
+        failed++
+        // Silently continue with other photos
+      }
+    }
+
+    return { generated, failed }
   }
 
   /**
